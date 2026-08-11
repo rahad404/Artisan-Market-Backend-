@@ -54,3 +54,25 @@ model Category {
 
   @@map("categories")
 }
+
+model Product {
+  id          String        @id @default(cuid())
+  name        String
+  description String
+  price       Float
+  stock       Int
+  status      ProductStatus @default(DRAFT)
+  categoryId  String
+  sellerId    String
+  isDeleted   Boolean       @default(false)
+  createdAt   DateTime      @default(now())
+  updatedAt   DateTime      @updatedAt
+
+  category    Category      @relation(fields: [categoryId], references: [id])
+  seller      User          @relation(fields: [sellerId], references: [id])
+  reviews     Review[]
+  orderItems  OrderItem[]
+
+  @@index([name])
+  @@map("products")
+}
