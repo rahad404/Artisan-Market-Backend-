@@ -22,3 +22,22 @@ enum ProductStatus {
   PUBLISHED
   ARCHIVED
 }
+
+// ------------------- MODELS -------------------
+model User {
+  id          String    @id @default(cuid())
+  email       String    @unique
+  password    String    // hashed
+  firstName   String
+  lastName    String
+  avatar      String?
+  isDeleted   Boolean   @default(false)
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+
+  products    Product[]
+  reviews     Review[]
+  orders      Order[]
+
+  @@map("users")
+}
