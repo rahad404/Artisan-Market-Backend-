@@ -57,7 +57,8 @@ router.post('/', authenticate, async (req, res) => {
 router.put('/:id', authenticate, async (req, res) => {
   try {
     const { name, description, price, stock, categoryId, status } = req.body;
-    const product = await updateProduct(req.params.id, {
+    const id = req.params.id as string;
+    const product = await updateProduct(id, {
       name,
       description,
       price: price ? parseFloat(price) : undefined,
@@ -73,7 +74,8 @@ router.put('/:id', authenticate, async (req, res) => {
 
 router.delete('/:id', authenticate, async (req, res) => {
   try {
-    await softDeleteProduct(req.params.id);
+    const id = req.params.id as string;
+    await softDeleteProduct(id);
     res.json(successResponse('Product soft-deleted', null));
   } catch (err: any) {
     res.status(400).json(errorResponse(err.message, 400));

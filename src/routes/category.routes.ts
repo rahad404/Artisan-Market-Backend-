@@ -43,7 +43,8 @@ router.post('/', authenticate, async (req, res) => {
 router.put('/:id', authenticate, async (req, res) => {
   try {
     const { name, description } = req.body;
-    const category = await updateCategory(req.params.id, { name, description });
+    const id = req.params.id as string;
+    const category = await updateCategory(id, { name, description });
     res.json(successResponse('Category updated', category));
   } catch (err: any) {
     res.status(400).json(errorResponse(err.message, 400));
@@ -52,7 +53,8 @@ router.put('/:id', authenticate, async (req, res) => {
 
 router.delete('/:id', authenticate, async (req, res) => {
   try {
-    await softDeleteCategory(req.params.id);
+    const id = req.params.id as string;
+    await softDeleteCategory(id);
     res.json(successResponse('Category soft-deleted', null));
   } catch (err: any) {
     res.status(400).json(errorResponse(err.message, 400));

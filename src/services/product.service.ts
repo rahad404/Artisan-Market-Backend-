@@ -1,5 +1,5 @@
 import { prisma } from '../lib/prisma';
-import { ProductStatus } from '@prisma/client';
+import { ProductStatus } from '../generated/prisma/enums';
 
 export const getAllProducts = async (filters?: { categoryId?: string; status?: ProductStatus }) => {
   return prisma.product.findMany({

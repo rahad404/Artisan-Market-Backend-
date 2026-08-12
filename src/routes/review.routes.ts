@@ -34,7 +34,8 @@ router.post('/', authenticate, async (req, res) => {
 
 router.delete('/:id', authenticate, async (req, res) => {
   try {
-    await softDeleteReview(req.params.id, req.user!.id);
+    const id = req.params.id as string;
+    await softDeleteReview(id, req.user!.id);
     res.json(successResponse('Review soft-deleted', null));
   } catch (err: any) {
     res.status(400).json(errorResponse(err.message, 400));

@@ -1,5 +1,5 @@
 import { prisma } from '../lib/prisma';
-import { OrderStatus } from '@prisma/client';
+import { OrderStatus } from '../generated/prisma/enums';
 
 export const createOrder = async (data: {
   userId: string;
@@ -7,7 +7,7 @@ export const createOrder = async (data: {
   items: { productId: string; quantity: number }[];
 }) => {
   let total = 0;
-  const orderItems = [];
+  const orderItems: { productId: string; quantity: number; price: number }[] = [];
 
   for (const item of data.items) {
     const product = await prisma.product.findUnique({
